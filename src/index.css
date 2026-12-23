@@ -1,0 +1,135 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --tc-bg: #F7FAFF;
+    --tc-surface: #FFFFFF;
+    --tc-surface-alt: #EEF4FC;
+    --tc-primary: #174A83;
+    --tc-secondary: #4B91C8;
+    --tc-accent: #C7A45B;
+    --tc-ink: #172B45;
+    --tc-muted: #64748B;
+    --tc-border: #E2E8F0;
+    --tc-glow: rgba(36, 99, 166, 0.14);
+  }
+
+  .dark {
+    --tc-bg: #080B14;
+    --tc-surface: #101A2B;
+    --tc-surface-alt: #121D30;
+    --tc-primary: #448AFF;
+    --tc-secondary: #9B5CFF;
+    --tc-accent: #D8B56D;
+    --tc-ink: #F8FAFC;
+    --tc-muted: #A5B4C7;
+    --tc-border: #24344B;
+    --tc-glow: rgba(68, 138, 255, 0.25);
+  }
+
+  html {
+    background-color: var(--tc-bg);
+    color: var(--tc-ink);
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+    overflow-x: hidden;
+  }
+
+  body {
+    background-color: var(--tc-bg);
+    color: var(--tc-ink);
+    transition:
+      background-color 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+      color 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    overflow-x: hidden;
+  }
+}
+
+/* Tabular numbers for Power BI metrics and counters */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom sleek scrollbars */
+::-webkit-scrollbar {
+  width: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--tc-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.35);
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(78, 165, 255, 0.35);
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+/* Light Mode soft architectural background mesh */
+.light-mesh-bg {
+  background:
+    radial-gradient(circle at 12% 18%, rgba(75, 145, 200, 0.14), transparent 42%),
+    radial-gradient(circle at 86% 12%, rgba(199, 164, 91, 0.12), transparent 36%),
+    radial-gradient(circle at 55% 78%, rgba(124, 141, 245, 0.08), transparent 45%),
+    #F7FAFF;
+}
+
+/* Dark Mode cinematic deep navy cosmic background */
+.dark-cosmos-bg {
+  background:
+    radial-gradient(circle at 15% 15%, rgba(68, 138, 255, 0.16), transparent 42%),
+    radial-gradient(circle at 85% 22%, rgba(155, 92, 255, 0.15), transparent 40%),
+    radial-gradient(circle at 50% 85%, rgba(34, 211, 238, 0.08), transparent 45%),
+    #080B14;
+}
+
+/* Dark mode subtle glowing border effect */
+.dark-glow-border {
+  position: relative;
+}
+
+.dark .dark-glow-border::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    rgba(68, 138, 255, 0.45),
+    rgba(155, 92, 255, 0.35),
+    rgba(216, 181, 109, 0.32)
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0.45;
+  transition: opacity 0.35s ease;
+}
+
+.dark .dark-glow-border:hover::before {
+  opacity: 0.95;
+}
+
+/* Respect reduced motion globally */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

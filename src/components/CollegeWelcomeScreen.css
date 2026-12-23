@@ -1,0 +1,110 @@
+.font-tamil {
+  font-family: 'Noto Sans Tamil', 'Latha', 'Vijaya', system-ui, sans-serif;
+}
+
+/* Light Mode Academic Welcome Surface */
+.tc-welcome-light {
+  background:
+    radial-gradient(circle at 20% 20%, rgba(75, 145, 200, 0.16) 0%, transparent 45%),
+    radial-gradient(circle at 80% 78%, rgba(199, 164, 91, 0.13) 0%, transparent 42%),
+    radial-gradient(circle at 50% 45%, rgba(238, 244, 250, 0.94) 0%, #F8FAFC 100%);
+  background-size: 130% 130%;
+  animation: tcAmbientDrift 16s ease-in-out infinite alternate;
+}
+
+/* Dark Mode Cinematic Welcome Surface */
+.tc-welcome-dark {
+  background:
+    radial-gradient(circle at 22% 24%, rgba(85, 169, 255, 0.16) 0%, transparent 46%),
+    radial-gradient(circle at 78% 72%, rgba(216, 181, 109, 0.12) 0%, transparent 42%),
+    radial-gradient(circle at 50% 45%, rgba(16, 26, 43, 0.94) 0%, #080D18 100%);
+  background-size: 130% 130%;
+  animation: tcAmbientDrift 16s ease-in-out infinite alternate;
+}
+
+@keyframes tcAmbientDrift {
+  0% {
+    background-position: 0% 0%;
+  }
+  100% {
+    background-position: 100% 100%;
+  }
+}
+
+@keyframes tcWelcomeFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes tcWelcomeGlow {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 0.82;
+    transform: scale(1.05);
+  }
+}
+
+@keyframes tcWelcomeOrbit {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes tcButtonPulseRing {
+  0% {
+    transform: scale(0.98);
+    opacity: 0.55;
+  }
+  70% {
+    transform: scale(1.06, 1.22);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.06, 1.22);
+    opacity: 0;
+  }
+}
+
+.tc-welcome-float {
+  animation: tcWelcomeFloat 4.4s ease-in-out infinite;
+}
+
+.tc-welcome-glow {
+  animation: tcWelcomeGlow 3.8s ease-in-out infinite;
+}
+
+.tc-welcome-orbit {
+  animation: tcWelcomeOrbit 20s linear infinite;
+}
+
+.tc-enter-pulse::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: 9999px;
+  border: 1.5px solid currentColor;
+  opacity: 0;
+  pointer-events: none;
+  animation: tcButtonPulseRing 2.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tc-welcome-light,
+  .tc-welcome-dark,
+  .tc-welcome-float,
+  .tc-welcome-glow,
+  .tc-welcome-orbit,
+  .tc-enter-pulse::after {
+    animation: none !important;
+  }
+}
